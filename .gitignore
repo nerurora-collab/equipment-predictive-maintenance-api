@@ -1,0 +1,58 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Data and serialized models
+data/raw/
+*.joblib
+*.pkl
+
+# FastAPI / Uvicorn / ASGI
+.uvicorn/
+*.pid
+*.sock
+logs/
+*.log
+
+# Docker
+docker-compose.override.yml
+.docker/
+
+# Pytest & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+pytestdebug.log
+
+# Linters & Type Checkers
+.ruff_cache/
+.mypy_cache/
+
+# PyCharm (ignores local workspace/cache, keeps shared configs)
+.idea/*
+!.idea/runConfigurations/
+!.idea/codeStyles/
+*.iml
+*.iws
+*.ipr
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
