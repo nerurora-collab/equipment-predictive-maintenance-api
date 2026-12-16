@@ -11,7 +11,7 @@ Working as a technician repairing medical equipment has shown me firsthand how c
 
 In this project, I aim to upgrade traditional maintenance workflows by providing an accessible, production-ready **REST API** that can be easily integrated into existing monitoring systems.
 
-* **Dataset:** [UCI AI4I 2020 Predictive Maintenance Dataset (10,000 synthetic telemetry records reflecting real-world milling machine conditions: air/process temperature, rotational speed, torque, and tool wear).
+* **Dataset:** UCI AI4I 2020 Predictive Maintenance Dataset (10,000 synthetic telemetry records reflecting real-world milling machine conditions: air/process temperature, rotational speed, torque, and tool wear).
 * **Core Challenge:** Severe class imbalance (**~3.4% failure rate**). Standard accuracy metrics are misleading here; the pipeline is engineered to minimize **false negatives** (missed failures) while keeping **false alarms** manageable for maintenance teams.
 
 ---
@@ -55,7 +55,7 @@ The system separates offline model experimentation and training from low-latency
 
 1. **Clone the repository and install dependencies:**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/nerurora-collab/equpment-predictive-maintenance-api
    cd predictive-maintenance-api
    uv sync
    ```
@@ -69,7 +69,7 @@ The system separates offline model experimentation and training from low-latency
    ```bash
    uv run uvicorn src.api.main:app --reload
    ```
-   > Interactive API documentation will be available at `http://127.0.0.1:8000/docs`.
+   > Interactive API documentation will be available.
 
 4. **Run the test suite:**
    ```bash
