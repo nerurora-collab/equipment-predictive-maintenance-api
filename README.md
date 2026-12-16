@@ -1,9 +1,9 @@
 # Predictive Maintenance API
 
-[![Python](https://shields.io)](https://python.org)
-[![FastAPI](https://shields.io)](https://tiangolo.com)
-[![LightGBM](https://shields.io)](https://readthedocs.io)
-[![uv](https://shields.io)](https://astral.sh)
+[![Python](https://shields.io/badge/Python-3.14+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://tiangolo.com)
+[![LightGBM](https://shields.io/badge/LightGBM-02569B?style=for-the-badge&logo=databricks&logoColor=white)](https://readthedocs.io)
+[![uv](https://shields.io/badge/uv-DE5FE9?style=for-the-badge&logo=astral&logoColor=white)](https://astral.sh)
 
 ## 1. Overview & Motivation
 
@@ -11,7 +11,7 @@ Working as a technician repairing medical equipment has shown me firsthand how c
 
 In this project, I aim to upgrade traditional maintenance workflows by providing an accessible, production-ready **REST API** that can be easily integrated into existing monitoring systems.
 
-* **Dataset:** [UCI AI4I 2020 Predictive Maintenance Dataset](https://uci.edu) (10,000 synthetic telemetry records reflecting real-world milling machine conditions: air/process temperature, rotational speed, torque, and tool wear).
+* **Dataset:** [UCI AI4I 2020 Predictive Maintenance Dataset (10,000 synthetic telemetry records reflecting real-world milling machine conditions: air/process temperature, rotational speed, torque, and tool wear).
 * **Core Challenge:** Severe class imbalance (**~3.4% failure rate**). Standard accuracy metrics are misleading here; the pipeline is engineered to minimize **false negatives** (missed failures) while keeping **false alarms** manageable for maintenance teams.
 
 ---
