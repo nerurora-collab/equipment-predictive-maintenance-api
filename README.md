@@ -36,12 +36,12 @@ The system separates offline model experimentation and training from low-latency
 
 ## 4. Model Performance & Threshold Trade-offs
 
-> **Note:** Metrics are currently tracked as placeholders during initial pipeline development and will be updated upon completion of **Milestone 2**.
+> **Evaluation Protocol:** Models were trained on a stratified 60% split (`n=6,000`), tuned for maximum **F2-Score** on a 20% validation split (`n=2,000`), and evaluated once on a locked 20% holdout test set (`n=2,000`, `3.40%` positive failure rate).
 
 | Model | PR-AUC | Recall | Precision | F2-Score | Notes |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Baseline (Logistic Regression)** | *In Progress* | *In Progress* | *In Progress* | *In Progress* | Linear baseline with class-weight balancing |
-| **Final Model (LightGBM)** | *In Progress* | *In Progress* | *In Progress* | *In Progress* | Tuned gradient boosting + custom decision threshold |
+| **Baseline (Logistic Regression)** | `0.4808` | `0.6471` | `0.2821` | `0.5140` | Linear baseline with `class_weight="balanced"` (optimal threshold = `0.7499`) |
+| **Final Model (LightGBM)** | **`0.8665`** | **`0.8382`** | **`0.8507`** | **`0.8407`** | Gradient boosting + domain physics features + F2 threshold tuning (`0.2973`) |
 
 ---
 
@@ -82,8 +82,8 @@ The system separates offline model experimentation and training from low-latency
 ## 6. Project Roadmap
 
 - [x] **Milestone 0:** Repository initialization, `.gitignore`, and `uv` environment setup
-- [ ] **Milestone 1:** Exploratory Data Analysis (EDA) & domain feature engineering (e.g., power, temperature differential)
-- [ ] **Milestone 2:** Training pipeline, baseline vs. LightGBM evaluation, and threshold tuning
+- [x] **Milestone 1:** Exploratory Data Analysis (EDA) & domain feature engineering (e.g., power, temperature differential)
+- [x] **Milestone 2:** Training pipeline, baseline vs. LightGBM evaluation, and threshold tuning
 - [ ] **Milestone 3:** FastAPI inference service & Pydantic V2 sensor boundary validation
 - [ ] **Milestone 4:** SQLAlchemy 2.0 audit logging for predictions and maintenance alerts
 - [ ] **Milestone 5:** Comprehensive `pytest` suite & Docker containerization
