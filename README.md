@@ -55,7 +55,7 @@ The system separates offline model experimentation and training from low-latency
 
 1. **Clone the repository and install dependencies:**
    ```bash
-   git clone https://github.com/nerurora-collab/equpment-predictive-maintenance-api
+   git clone https://github.com/nerurora-collab/equipment-predictive-maintenance-api
    cd predictive-maintenance-api
    uv sync
    ```
