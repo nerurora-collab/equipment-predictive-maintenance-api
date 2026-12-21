@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 from sklearn.model_selection import train_test_split
-from src.ml.features import MaintenanceFeatureEngineer, clean_feature_names
+from predictive_maintenance.ml.features import MaintenanceFeatureEngineer, clean_feature_names
 from lightgbm import LGBMClassifier
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LogisticRegression
