@@ -56,20 +56,20 @@ The system separates offline model experimentation and training from low-latency
 1. **Clone the repository and install dependencies:**
    ```bash
    git clone https://github.com/nerurora-collab/equipment-predictive-maintenance-api
-   cd predictive-maintenance-api
+   cd equipment-predictive-maintenance-api
    uv sync
    ```
 
 2. **Train the model & generate the artifact:**
    ```bash
-   uv run python -m src.ml.train
+   uv run python -m predictive_maintenance.ml.train
    ```
 
 3. **Launch the FastAPI server:**
    ```bash
-   uv run uvicorn src.api.main:app --reload
+   uv run uvicorn predictive_maintenance.api.routes:app --reload
    ```
-   > Interactive API documentation will be available.
+   > Interactive API documentation will be available later.
 
 4. **Run the test suite:**
    ```bash
@@ -84,7 +84,7 @@ The system separates offline model experimentation and training from low-latency
 - [x] **Milestone 0:** Repository initialization, `.gitignore`, and `uv` environment setup
 - [x] **Milestone 1:** Exploratory Data Analysis (EDA) & domain feature engineering (e.g., power, temperature differential)
 - [x] **Milestone 2:** Training pipeline, baseline vs. LightGBM evaluation, and threshold tuning
-- [ ] **Milestone 3:** FastAPI inference service & Pydantic V2 sensor boundary validation
+- [x] **Milestone 3:** FastAPI inference service & Pydantic V2 sensor boundary validation
 - [ ] **Milestone 4:** SQLAlchemy 2.0 audit logging for predictions and maintenance alerts
 - [ ] **Milestone 5:** Comprehensive `pytest` suite & Docker containerization
 

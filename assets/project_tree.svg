@@ -1,99 +1,97 @@
-<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784.2 270" width="784.2" height="270" id="mabb6d7__root" data-diagram-type="ascii">
-  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-label{font-size:13px;font-weight:500}</style>
-  <style data-mercat-style="theme-light">#mabb6d7__root{--m-text:#1f1f1f;--m-line:#545454;--m-note-text:#1f1f1f}</style>
-  <style data-mercat-style="theme-dark">#mabb6d7__root.dark{--m-text:#e3e3e3;--m-line:#bfbfbf;--m-note-text:#e3e3e3}</style>
-  <style data-mercat-style="type">#mabb6d7__root .bus-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#mabb6d7__root .annotation-text{fill:var(--m-text);font-size:13px;font-weight:500;white-space:pre}</style>
-  <style data-mercat-style="diagram">#mabb6d7__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style>
-  <g class="mercat mercat-ascii">
-    <g class="m-edge" id="mabb6d7__edge__pt__a1__0" data-role="connector">
-      <line x1="19.25" y1="47" x2="36.25" y2="47" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__a2__0" data-role="connector">
-      <line x1="53.25" y1="69" x2="70.25" y2="69" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__a4__0" data-role="connector">
-      <line x1="19.25" y1="91" x2="36.25" y2="91" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__a6__0" data-role="connector">
-      <line x1="19.25" y1="113" x2="36.25" y2="113" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__a8__0" data-role="connector">
-      <line x1="19.25" y1="135" x2="36.25" y2="135" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__a9__0" data-role="connector">
-      <line x1="53.25" y1="157" x2="70.25" y2="157" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__a11__0" data-role="connector">
-      <line x1="53.25" y1="179" x2="70.25" y2="179" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__a13__0" data-role="connector">
-      <line x1="19.25" y1="201" x2="36.25" y2="201" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__a15__0" data-role="connector">
-      <line x1="19.25" y1="223" x2="36.25" y2="223" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__a17__0" data-role="connector">
-      <line x1="19.25" y1="245" x2="36.25" y2="245" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__pt__0" data-role="connector">
-      <line x1="19.25" y1="47" x2="19.25" y2="245" class="m-path bus-line"/>
-    </g>
-    <g class="m-edge" id="mabb6d7__edge__pt__pt__1" data-role="connector">
-      <line x1="53.25" y1="157" x2="53.25" y2="179" class="m-path bus-line"/>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a0" data-role="annotation">
-      <text x="15" y="25" class="m-label t-label annotation-text" text-anchor="start">predictive-maintenance-api/</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a1" data-role="annotation">
-      <text x="49" y="47" class="m-label t-label annotation-text" text-anchor="start">data/</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a2" data-role="annotation">
-      <text x="83" y="69" class="m-label t-label annotation-text" text-anchor="start">raw/</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a3" data-role="annotation">
-      <text x="270" y="69" class="m-label t-label annotation-text" text-anchor="start"># Raw UCI AI4I 2020 CSV (git-ignored)</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a4" data-role="annotation">
-      <text x="49" y="91" class="m-label t-label annotation-text" text-anchor="start">models/</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a5" data-role="annotation">
-      <text x="270" y="91" class="m-label t-label annotation-text" text-anchor="start"># Serialized .joblib pipelines (git-ignored)</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a6" data-role="annotation">
-      <text x="49" y="113" class="m-label t-label annotation-text" text-anchor="start">notebooks/</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a7" data-role="annotation">
-      <text x="270" y="113" class="m-label t-label annotation-text" text-anchor="start"># Exploratory Data Analysis (EDA) &amp; threshold experiments</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a8" data-role="annotation">
-      <text x="49" y="135" class="m-label t-label annotation-text" text-anchor="start">src/</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a9" data-role="annotation">
-      <text x="83" y="157" class="m-label t-label annotation-text" text-anchor="start">ml/</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a10" data-role="annotation">
-      <text x="270" y="157" class="m-label t-label annotation-text" text-anchor="start"># Preprocessing, feature engineering, and training scripts</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a11" data-role="annotation">
-      <text x="83" y="179" class="m-label t-label annotation-text" text-anchor="start">api/</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a12" data-role="annotation">
-      <text x="270" y="179" class="m-label t-label annotation-text" text-anchor="start"># FastAPI app, Pydantic schemas, DB models, and inference router</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a13" data-role="annotation">
-      <text x="49" y="201" class="m-label t-label annotation-text" text-anchor="start">tests/</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a14" data-role="annotation">
-      <text x="270" y="201" class="m-label t-label annotation-text" text-anchor="start"># Pytest unit and API integration tests</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a15" data-role="annotation">
-      <text x="49" y="223" class="m-label t-label annotation-text" text-anchor="start">pyproject.toml</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a16" data-role="annotation">
-      <text x="270" y="223" class="m-label t-label annotation-text" text-anchor="start"># Project metadata and dependencies</text>
-    </g>
-    <g class="m-node m-note" id="mabb6d7__note__a17" data-role="annotation">
-      <text x="49" y="245" class="m-label t-label annotation-text" text-anchor="start">README.md</text>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 385" width="820" height="385">
+  <style>
+    .label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 500;
+      fill: #767676;
+      dominant-baseline: central;
+    }
+    .comment {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 400;
+      fill: #8c8c8c;
+      dominant-baseline: central;
+    }
+    .line {
+      fill: none;
+      stroke: #767676;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+
+  <!-- Vertical trunk lines -->
+  <line x1="19" y1="47" x2="19" y2="355" class="line"/>
+  <line x1="53" y1="69" x2="53" y2="69" class="line"/>
+  <line x1="53" y1="157" x2="53" y2="157" class="line"/>
+  <line x1="87" y1="179" x2="87" y2="289" class="line"/>
+  <line x1="121" y1="201" x2="121" y2="201" class="line"/>
+  <line x1="121" y1="245" x2="121" y2="245" class="line"/>
+
+  <!-- Horizontal branches -->
+  <!-- data/ & raw/ -->
+  <line x1="19" y1="47" x2="36" y2="47" class="line"/>
+  <line x1="53" y1="69" x2="70" y2="69" class="line"/>
+  <!-- artifacts/ -->
+  <line x1="19" y1="91" x2="36" y2="91" class="line"/>
+  <!-- notebooks/ -->
+  <line x1="19" y1="113" x2="36" y2="113" class="line"/>
+  <!-- src/ & predictive_maintenance/ -->
+  <line x1="19" y1="135" x2="36" y2="135" class="line"/>
+  <line x1="53" y1="157" x2="70" y2="157" class="line"/>
+  <!-- api/ & routes.py -->
+  <line x1="87" y1="179" x2="104" y2="179" class="line"/>
+  <line x1="121" y1="201" x2="138" y2="201" class="line"/>
+  <!-- ml/ & features.py, train.py -->
+  <line x1="87" y1="223" x2="104" y2="223" class="line"/>
+  <line x1="121" y1="245" x2="138" y2="245" class="line"/>
+  <!-- predictor.py & schemas.py -->
+  <line x1="87" y1="267" x2="104" y2="267" class="line"/>
+  <line x1="87" y1="289" x2="104" y2="289" class="line"/>
+  <!-- tests/, pyproject.toml, README.md -->
+  <line x1="19" y1="311" x2="36" y2="311" class="line"/>
+  <line x1="19" y1="333" x2="36" y2="333" class="line"/>
+  <line x1="19" y1="355" x2="36" y2="355" class="line"/>
+
+  <!-- Labels & Comments -->
+  <text x="15" y="25" class="label">equipment-predictive-maintenance-api/</text>
+
+  <text x="45" y="47" class="label">data/</text>
+  <text x="79" y="69" class="label">raw/</text>
+  <text x="315" y="69" class="comment"># Raw UCI AI4I 2020 CSV (git-ignored)</text>
+
+  <text x="45" y="91" class="label">artifacts/</text>
+  <text x="315" y="91" class="comment"># Serialized .joblib pipelines &amp; metadata (git-ignored)</text>
+
+  <text x="45" y="113" class="label">notebooks/</text>
+  <text x="315" y="113" class="comment"># Exploratory Data Analysis (EDA) &amp; physics checks</text>
+
+  <text x="45" y="135" class="label">src/</text>
+  <text x="79" y="157" class="label">predictive_maintenance/</text>
+
+  <text x="113" y="179" class="label">api/</text>
+  <text x="147" y="201" class="label">routes.py</text>
+  <text x="315" y="201" class="comment"># FastAPI lifespan, /health, and /predict endpoints</text>
+
+  <text x="113" y="223" class="label">ml/</text>
+  <text x="147" y="245" class="label">features.py, train.py</text>
+  <text x="315" y="245" class="comment"># Feature engineering &amp; PR-AUC / F2 training pipeline</text>
+
+  <text x="113" y="267" class="label">predictor.py</text>
+  <text x="315" y="267" class="comment"># Inference service, threshold logic &amp; risk tiers</text>
+
+  <text x="113" y="289" class="label">schemas.py</text>
+  <text x="315" y="289" class="comment"># Pydantic V2 I/O &amp; physical sensor boundary validation</text>
+
+  <text x="45" y="311" class="label">tests/</text>
+  <text x="315" y="311" class="comment"># Pytest unit and API integration tests (Milestone 5)</text>
+
+  <text x="45" y="333" class="label">pyproject.toml</text>
+  <text x="315" y="333" class="comment"># Project metadata &amp; uv dependencies</text>
+
+  <text x="45" y="355" class="label">README.md</text>
+  <text x="315" y="355" class="comment"># Architecture, evaluation metrics &amp; setup guide</text>
 </svg>
