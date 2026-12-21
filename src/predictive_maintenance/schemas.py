@@ -8,9 +8,11 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+
 from typing_extensions import Self
 ProductType = Literal["L", "M", "H"]
 RiskTier = Literal["LOW", "MODERATE", "HIGH", "CRITICAL"]
+
 class PredictionRequest(BaseModel):
     """
     Public API request model.
@@ -69,6 +71,7 @@ class PredictionRequest(BaseModel):
         # It may represent a genuine failure condition and should be
         # passed to the model for scoring.
         return self
+
 class PredictionResponse(BaseModel):
     """
     Operational prediction response.
