@@ -21,7 +21,7 @@ from sklearn.metrics import (
 
 
 # Paths for input raw CSV and output artifact directory
-BASE_DIR = Path(__file__).resolve().parents[2] if "__file__" in globals() else Path.cwd()
+BASE_DIR = Path(__file__).resolve().parents[3] if "__file__" in globals() else Path.cwd()
 RAW_DATA_DIR = BASE_DIR / "data" / "raw"
 RAW_CSV_PATH = RAW_DATA_DIR / "ai4i2020.csv"
 ARTIFACTS_DIR = BASE_DIR / "artifacts"

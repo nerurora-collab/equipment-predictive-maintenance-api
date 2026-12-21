@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from predictive_maintenance.predictor import MaintenancePredictor, PredictionError
 from predictive_maintenance.schemas import PredictionRequest, PredictionResponse
 logger = logging.getLogger("uvicorn.error")
-MODEL_PATH = Path(os.getenv("MODEL_PATH", "models/model_pipeline.joblib"))
+MODEL_PATH = Path(os.getenv("MODEL_PATH", "artifacts/model_v1.joblib"))
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
