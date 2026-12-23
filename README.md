@@ -69,13 +69,13 @@ The system separates offline model experimentation and training from low-latency
    ```bash
    uv run uvicorn predictive_maintenance.api.routes:app --reload
    ```
-   > Interactive API documentation will be available later.
+   > Interactive Swagger docs are available at `http://127.0.0/docs` and health status at `http://127.0.0/health`.
 
 4. **Run the test suite:**
    ```bash
    uv run pytest
    ```
-   > *(Docker build and run instructions will be added in Milestone 5.)*
+   > *(Docker build and run instructions will be added in Milestone 6.)*
 
 ---
 
@@ -85,6 +85,7 @@ The system separates offline model experimentation and training from low-latency
 - [x] **Milestone 1:** Exploratory Data Analysis (EDA) & domain feature engineering (e.g., power, temperature differential)
 - [x] **Milestone 2:** Training pipeline, baseline vs. LightGBM evaluation, and threshold tuning
 - [x] **Milestone 3:** FastAPI inference service & Pydantic V2 sensor boundary validation
-- [ ] **Milestone 4:** SQLAlchemy 2.0 audit logging for predictions and maintenance alerts
-- [ ] **Milestone 5:** Comprehensive `pytest` suite & Docker containerization
+- [x] **Milestone 4:** Comprehensive `pytest` unit & integration test suite (`tests/unit/` & `tests/integration/`)
+- [ ] **Milestone 5:** SQLAlchemy 2.0 audit logging for predictions and maintenance alerts
+- [ ] **Milestone 6:** GitHub Actions CI & Docker containerization
 

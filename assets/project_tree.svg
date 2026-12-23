@@ -87,7 +87,7 @@
   <text x="315" y="289" class="comment"># Pydantic V2 I/O &amp; physical sensor boundary validation</text>
 
   <text x="45" y="311" class="label">tests/</text>
-  <text x="315" y="311" class="comment"># Pytest unit and API integration tests (Milestone 5)</text>
+  <text x="315" y="311" class="comment"># Pytest unit &amp; API integration test suites</text>
 
   <text x="45" y="333" class="label">pyproject.toml</text>
   <text x="315" y="333" class="comment"># Project metadata &amp; uv dependencies</text>
