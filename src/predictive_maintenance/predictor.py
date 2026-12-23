@@ -21,6 +21,7 @@ class MaintenancePredictor:
         threshold: float = 0.5,
         model_version: str = "v1",
     ) -> None:
+
         if not (0.0 <= threshold <= 1.0):
             raise ValueError(f"Threshold {threshold} must be between 0.0 and 1.0")
         if not feature_columns:
