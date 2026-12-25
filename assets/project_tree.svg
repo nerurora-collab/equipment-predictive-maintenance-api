@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 385" width="820" height="385">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 429" width="820" height="429">
   <style>
     .label {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -24,12 +24,13 @@
   </style>
 
   <!-- Vertical trunk lines -->
-  <line x1="19" y1="47" x2="19" y2="355" class="line"/>
+  <line x1="19" y1="47" x2="19" y2="399" class="line"/>
   <line x1="53" y1="69" x2="53" y2="69" class="line"/>
   <line x1="53" y1="157" x2="53" y2="157" class="line"/>
-  <line x1="87" y1="179" x2="87" y2="289" class="line"/>
+  <line x1="87" y1="179" x2="87" y2="333" class="line"/>
   <line x1="121" y1="201" x2="121" y2="201" class="line"/>
   <line x1="121" y1="245" x2="121" y2="245" class="line"/>
+  <line x1="121" y1="289" x2="121" y2="289" class="line"/>
 
   <!-- Horizontal branches -->
   <!-- data/ & raw/ -->
@@ -48,13 +49,16 @@
   <!-- ml/ & features.py, train.py -->
   <line x1="87" y1="223" x2="104" y2="223" class="line"/>
   <line x1="121" y1="245" x2="138" y2="245" class="line"/>
-  <!-- predictor.py & schemas.py -->
+  <!-- repository/ & repository.py -->
   <line x1="87" y1="267" x2="104" y2="267" class="line"/>
-  <line x1="87" y1="289" x2="104" y2="289" class="line"/>
+  <line x1="121" y1="289" x2="138" y2="289" class="line"/>
+  <!-- predictor.py & schemas.py -->
+  <line x1="87" y1="311" x2="104" y2="311" class="line"/>
+  <line x1="87" y1="333" x2="104" y2="333" class="line"/>
   <!-- tests/, pyproject.toml, README.md -->
-  <line x1="19" y1="311" x2="36" y2="311" class="line"/>
-  <line x1="19" y1="333" x2="36" y2="333" class="line"/>
   <line x1="19" y1="355" x2="36" y2="355" class="line"/>
+  <line x1="19" y1="377" x2="36" y2="377" class="line"/>
+  <line x1="19" y1="399" x2="36" y2="399" class="line"/>
 
   <!-- Labels & Comments -->
   <text x="15" y="25" class="label">equipment-predictive-maintenance-api/</text>
@@ -74,24 +78,28 @@
 
   <text x="113" y="179" class="label">api/</text>
   <text x="147" y="201" class="label">routes.py</text>
-  <text x="315" y="201" class="comment"># FastAPI lifespan, /health, and /predict endpoints</text>
+  <text x="315" y="201" class="comment"># FastAPI lifespan, /health, /predict &amp; /predictions</text>
 
   <text x="113" y="223" class="label">ml/</text>
   <text x="147" y="245" class="label">features.py, train.py</text>
   <text x="315" y="245" class="comment"># Feature engineering &amp; PR-AUC / F2 training pipeline</text>
 
-  <text x="113" y="267" class="label">predictor.py</text>
-  <text x="315" y="267" class="comment"># Inference service, threshold logic &amp; risk tiers</text>
+  <text x="113" y="267" class="label">repository/</text>
+  <text x="147" y="289" class="label">repository.py</text>
+  <text x="315" y="289" class="comment"># Async SQLAlchemy 2.0 audit persistence layer</text>
 
-  <text x="113" y="289" class="label">schemas.py</text>
-  <text x="315" y="289" class="comment"># Pydantic V2 I/O &amp; physical sensor boundary validation</text>
+  <text x="113" y="311" class="label">predictor.py</text>
+  <text x="315" y="311" class="comment"># Inference service, threshold logic &amp; risk tiers</text>
 
-  <text x="45" y="311" class="label">tests/</text>
-  <text x="315" y="311" class="comment"># Pytest unit &amp; API integration test suites</text>
+  <text x="113" y="333" class="label">schemas.py</text>
+  <text x="315" y="333" class="comment"># Pydantic V2 I/O &amp; physical sensor boundary validation</text>
 
-  <text x="45" y="333" class="label">pyproject.toml</text>
-  <text x="315" y="333" class="comment"># Project metadata &amp; uv dependencies</text>
+  <text x="45" y="355" class="label">tests/</text>
+  <text x="315" y="355" class="comment"># Pytest unit &amp; API integration test suites</text>
 
-  <text x="45" y="355" class="label">README.md</text>
-  <text x="315" y="355" class="comment"># Architecture, evaluation metrics &amp; setup guide</text>
+  <text x="45" y="377" class="label">pyproject.toml</text>
+  <text x="315" y="377" class="comment"># Project metadata &amp; uv dependencies</text>
+
+  <text x="45" y="399" class="label">README.md</text>
+  <text x="315" y="399" class="comment"># Architecture, evaluation metrics &amp; setup guide</text>
 </svg>

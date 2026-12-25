@@ -18,7 +18,7 @@ In this project, I aim to upgrade traditional maintenance workflows by providing
 
 ## 2. System Architecture
 
-The system separates offline model experimentation and training from low-latency online inference and audit logging:
+The system separates offline model experimentation and training from low-latency online inference and fail-open audit logging:
 
 ![System Architecture Diagram](./assets/system_arc.svg)
 
@@ -28,9 +28,9 @@ The system separates offline model experimentation and training from low-latency
 
 * **LightGBM & Scikit-Learn:** Chosen for high performance on tabular telemetry data, native handling of feature interactions, and clean pipeline serialization via `.joblib` to prevent training-serving skew.
 * **PR-AUC & F2-Score Optimization:** Prioritized over ROC-AUC and Accuracy due to the ~3.4% failure imbalance. **F2-Score** weights recall higher than precision, reflecting the real-world asymmetry where missing a critical failure costs far more than an unnecessary inspection.
-* **FastAPI & Pydantic V2:** Provides asynchronous, high-throughput serving with strict physical boundary validation (e.g., rejecting physically impossible sensor readings like negative Kelvin temperatures or negative RPMs before inference).
-* **SQLAlchemy 2.0 (SQLite / PostgreSQL):** Database-agnostic ORM layer used to persist every prediction request, probability score, and triggered alert for compliance and drift auditing.
-* **uv, pytest & Docker:** Ensures deterministic dependency resolution, automated unit/integration testing, and reproducible containerized deployment.
+* **FastAPI & Pydantic V2:** Provides asynchronous serving with threadpool-offloaded CPU inference, strict physical boundary validation (e.g., rejecting physically impossible sensor readings like negative Kelvin temperatures or negative RPMs before inference), and `X-Request-ID` correlation headers.
+* **Async SQLAlchemy 2.0 & `aiosqlite`:** Database-agnostic async ORM repository layer (`PredictionRepository`) used to persist validated sensor payloads, model version, probability scores, risk tiers, and inference latency (`latency_ms`) with fail-open resilience so database outages never block live equipment predictions.
+* **uv, pytest & Docker:** Ensures deterministic dependency resolution, isolated async/sync unit and integration testing, and reproducible containerized deployment.
 
 ---
 
@@ -45,7 +45,13 @@ The system separates offline model experimentation and training from low-latency
 
 ---
 
-## 5. Repository Structure & Local Setup
+## 5. API Endpoints & Local Setup
+
+### Core Endpoints
+
+* `GET /health` — Readiness check verifying that the serialized ML artifact is loaded in application state.
+* `POST /predict` — Validates sensor telemetry, runs inference, returns probability, binary decision, risk tier, and `X-Request-ID`, and asynchronously persists the audit record.
+* `GET /predictions` — Paginated audit history (`limit`, `offset`) ordered newest-first, returning stored inputs, model outputs, timestamps, and inference latency (`latency_ms`).
 
 ### Folder Tree
 
@@ -69,7 +75,7 @@ The system separates offline model experimentation and training from low-latency
    ```bash
    uv run uvicorn predictive_maintenance.api.routes:app --reload
    ```
-   > Interactive Swagger docs are available at `http://127.0.0/docs` and health status at `http://127.0.0/health`.
+   > Interactive Swagger docs are available at `http://127.0.0` and health status at `http://127.0.0`.
 
 4. **Run the test suite:**
    ```bash
@@ -86,6 +92,6 @@ The system separates offline model experimentation and training from low-latency
 - [x] **Milestone 2:** Training pipeline, baseline vs. LightGBM evaluation, and threshold tuning
 - [x] **Milestone 3:** FastAPI inference service & Pydantic V2 sensor boundary validation
 - [x] **Milestone 4:** Comprehensive `pytest` unit & integration test suite (`tests/unit/` & `tests/integration/`)
-- [ ] **Milestone 5:** SQLAlchemy 2.0 audit logging for predictions and maintenance alerts
+- [x] **Milestone 5:** Async SQLAlchemy 2.0 audit logging (`POST /predict` fail-open persistence & paginated `GET /predictions`)
 - [ ] **Milestone 6:** GitHub Actions CI & Docker containerization
 
