@@ -19,7 +19,7 @@ from predictive_maintenance.repository.repository import (
 logger = logging.getLogger("uvicorn.error")
 
 MODEL_PATH = Path(os.getenv("MODEL_PATH", "artifacts/model_v1.joblib"))
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite+aiosqlite:///./test.db")
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite+aiosqlite:///./data/predictions.db")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
