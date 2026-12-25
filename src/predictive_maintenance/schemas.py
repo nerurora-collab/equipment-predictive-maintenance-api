@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from typing import Literal
+from typing import Literal, Any, Optional
 from uuid import UUID, uuid4
 from pydantic import (
     BaseModel,
@@ -78,6 +78,8 @@ class PredictionResponse(BaseModel):
     risk_tier is assigned by the inference service because its policy
     may be model- or deployment-specific.
     """
+    request_id: str | None = None
+
     model_config = ConfigDict(
         extra="forbid",
         allow_inf_nan=False,
@@ -127,3 +129,19 @@ class PredictionResponse(BaseModel):
                 "failure_probability against threshold_applied"
             )
         return self
+
+class PredictionAuditRecord(BaseModel):
+    """
+    Audit record schema returning stored DB records for GET /predictions.
+    Uses from_attributes=True to serialize directly from SQLAlchemy ORM instances.
+    """
+    request_id: str
+    timestamp_utc: datetime
+    input_json: dict[str, Any]
+    latency_ms: Optional[float]
+    model_version: str
+    failure_probability: float
+    is_failure_predicted: bool
+    risk_tier: str
+    threshold_applied: float
+    model_config = ConfigDict(from_attributes=True)

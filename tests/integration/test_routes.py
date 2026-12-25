@@ -1,13 +1,16 @@
-import json
-import math
+from unittest.mock import AsyncMock
 import joblib
-import logging
 import pytest
+import pytest_asyncio
 from fastapi.testclient import TestClient
 from fastapi import status
-
 import predictive_maintenance.api.routes as routes
-from predictive_maintenance.schemas import PredictionRequest, PredictionResponse
+from predictive_maintenance.schemas import PredictionResponse
+from httpx import AsyncClient, ASGITransport
+import asyncio
+from predictive_maintenance.repository.repository import build_session_factory, init_db, PredictionRepository
+
+DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
 class MockPredictor:
     def __init__(self):
@@ -15,7 +18,6 @@ class MockPredictor:
 
     def predict(self, features):
         self.last_input = features
-        # Ensure is_failure_predicted matches failure_probability >= threshold
         failure_prob = 0.62
         threshold = 0.5
         return PredictionResponse(
@@ -35,9 +37,15 @@ class FailPredictor(MockPredictor):
 @pytest.fixture
 def mock_predictor(): return MockPredictor()
 
+class DummyRepo:
+    def __init__(self):
+        self.add_prediction = AsyncMock()
+
 @pytest.fixture
 def client(mock_predictor):
+    dummy_repo = DummyRepo()
     routes.app.dependency_overrides[routes.get_predictor] = lambda: mock_predictor
+    routes.app.dependency_overrides[routes.get_repository] = lambda: dummy_repo
     yield TestClient(routes.app)
     routes.app.dependency_overrides.clear()
 
@@ -214,9 +222,9 @@ def test_health_and_predict_503(monkeypatch):
     assert response.status_code == status.HTTP_503_SERVICE_UNAVAILABLE
 
 def test_fail_fast_lifespan_startup(monkeypatch, tmp_path):
-    # Missing/corrupt artifact triggers startup fail fast - TestClient raises on startup
     bad_path = tmp_path / "missing.joblib"
     monkeypatch.setattr(routes, "MODEL_PATH", bad_path)
+    monkeypatch.setattr(routes, "DATABASE_URL", f"sqlite+aiosqlite:///{tmp_path / 'lifespan.db'}")
     with pytest.raises(Exception):
         with TestClient(routes.app):
             pass
@@ -251,3 +259,93 @@ def test_fail_fast_lifespan_startup(monkeypatch, tmp_path):
         assert resp.status_code == status.HTTP_200_OK
         assert resp.json() == {"status": "healthy"}
 
+
+@pytest.fixture(scope="session")
+def event_loop():
+    loop = asyncio.get_event_loop_policy().new_event_loop()
+    yield loop
+    loop.close()
+
+@pytest_asyncio.fixture(scope="module")
+async def setup_db():
+    engine, session_factory = build_session_factory(DATABASE_URL)
+    await init_db(engine)
+    yield session_factory
+    await engine.dispose()
+
+@pytest_asyncio.fixture
+async def db_client(setup_db):
+    repo = PredictionRepository(setup_db)
+    routes.app.dependency_overrides[routes.get_repository] = lambda: repo
+    dummy_predictor = MockPredictor()
+    routes.app.dependency_overrides[routes.get_predictor] = lambda: dummy_predictor
+    async with AsyncClient(base_url="http://test", transport=ASGITransport(app=routes.app)) as client:
+        yield client
+    routes.app.dependency_overrides.clear()
+
+@pytest.mark.asyncio
+async def test_predict_and_retrieve(db_client):
+    payload = {
+        "type": "M",
+        "air_temperature_k": 300.0,
+        "process_temperature_k": 320.0,
+        "rotational_speed_rpm": 1500,
+        "torque_nm": 40,
+        "tool_wear_min": 50,
+    }
+    post_resp = await db_client.post("/predict", json=payload)
+    assert post_resp.status_code == 200
+    data = post_resp.json()
+    request_id_header = post_resp.headers.get("X-Request-ID")
+    assert request_id_header is not None
+    assert data["request_id"] == request_id_header
+    get_resp = await db_client.get("/predictions")
+    assert get_resp.status_code == 200
+    records = get_resp.json()
+    assert len(records) >= 1
+    match = next((r for r in records if r["request_id"] == request_id_header), None)
+    assert match is not None
+    assert match["input_json"] == payload
+    assert match["latency_ms"] is not None
+    assert match["failure_probability"] == data["failure_probability"]
+
+@pytest.mark.asyncio
+async def test_pagination(db_client):
+    base_payload = {
+        "type": "M",
+        "air_temperature_k": 300.0,
+        "process_temperature_k": 320.0,
+        "rotational_speed_rpm": 1500,
+        "torque_nm": 40,
+        "tool_wear_min": 50,
+    }
+    request_ids = []
+    for i in range(3):
+        p = base_payload.copy()
+        p["torque_nm"] = 40 + i
+        resp = await db_client.post("/predict", json=p)
+        request_ids.append(resp.headers["X-Request-ID"])
+    resp = await db_client.get("/predictions?limit=1&offset=1")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert len(data) == 1
+    assert data[0]["request_id"] in request_ids
+
+@pytest.mark.asyncio
+async def test_fail_open_persistence(db_client, setup_db):
+    class BrokenRepository(PredictionRepository):
+        async def add_prediction(self, **kwargs):
+            raise RuntimeError("Database locked")
+    routes.app.dependency_overrides[routes.get_repository] = lambda: BrokenRepository(setup_db)
+    payload = {
+        "type": "M",
+        "air_temperature_k": 300.0,
+        "process_temperature_k": 320.0,
+        "rotational_speed_rpm": 1500,
+        "torque_nm": 40,
+        "tool_wear_min": 50,
+    }
+    resp = await db_client.post("/predict", json=payload)
+    assert resp.status_code == 200
+    request_id = resp.headers.get("X-Request-ID")
+    assert request_id is not None
