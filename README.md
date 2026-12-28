@@ -75,20 +75,20 @@ The system separates offline model experimentation and training from low-latency
    ```bash
    uv run uvicorn predictive_maintenance.api.routes:app --reload
    ```
-   > Interactive Swagger docs are available at `http://127.0.0/docs` and health status at `http://127.0.0/health`.
+   > Interactive Swagger docs are available at `http://127.0.0.1/docs` and health status at `http://127.0.0.1/health`.
 
 4. **Run the test suite:**
    ```bash
    uv run pytest
    ```
  
-## Docker Quickstart
+## 6. Docker Quickstart
 
 Run the Predictive Maintenance API as a self-contained, non-root container (`UID 1000`) with persistent SQLite audit logging.
 
 ### Prerequisites
 * Docker installed and running on your machine
-* Trained model artifact available at `artifacts/model_v1.joblib` (generated via `uv run python src/predictive_maintenance/ml/train.py`)
+* Trained model artifact available at `artifacts/model_v1.joblib` (generated via `uv run python -m predictive_maintenance.ml.train`)
 
 ### 1. Build the Docker Image
 From the repository root, build the multi-stage production image:
@@ -156,7 +156,7 @@ docker rm pm-api
 
 ---
 
-## 6. Project Roadmap
+## 7. Project Roadmap
 
 - [x] **Milestone 0:** Repository initialization, `.gitignore`, and `uv` environment setup
 - [x] **Milestone 1:** Exploratory Data Analysis (EDA) & domain feature engineering (e.g., power, temperature differential)
