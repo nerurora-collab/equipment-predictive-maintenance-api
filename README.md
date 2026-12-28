@@ -75,13 +75,84 @@ The system separates offline model experimentation and training from low-latency
    ```bash
    uv run uvicorn predictive_maintenance.api.routes:app --reload
    ```
-   > Interactive Swagger docs are available at `http://127.0.0` and health status at `http://127.0.0`.
+   > Interactive Swagger docs are available at `http://127.0.0/docs` and health status at `http://127.0.0/health`.
 
 4. **Run the test suite:**
    ```bash
    uv run pytest
    ```
-   > *(Docker build and run instructions will be added in Milestone 6.)*
+ 
+## Docker Quickstart
+
+Run the Predictive Maintenance API as a self-contained, non-root container (`UID 1000`) with persistent SQLite audit logging.
+
+### Prerequisites
+* Docker installed and running on your machine
+* Trained model artifact available at `artifacts/model_v1.joblib` (generated via `uv run python src/predictive_maintenance/ml/train.py`)
+
+### 1. Build the Docker Image
+From the repository root, build the multi-stage production image:
+
+```bash
+docker build -t predictive-maintenance-api:latest .
+```
+
+### 2. Run the Container with Persistent Storage
+Create a named Docker volume so SQLite prediction audit records persist across container restarts, then launch the API:
+
+```bash
+docker volume create pm_data
+
+docker run -d --name pm-api \
+  -p 8000:8000 \
+  -v pm_data:/app/data \
+  predictive-maintenance-api:latest
+```
+
+* `-p 8000:8000` maps the container's Uvicorn port to `localhost:8000`.
+* `-v pm_data:/app/data` mounts persistent storage for `/app/data/predictions.db`.
+
+### 3. Verify Service Health
+Wait a few seconds for startup, then confirm the model loaded and the API is ready:
+
+```bash
+curl http://localhost:8000/health
+```
+
+Expected response (`200 OK`):
+```json
+{"status": "healthy"}
+```
+
+### 4. Send Predictions & Inspect Audit Logs
+* Open `http://localhost:8000/docs` in your browser for interactive Swagger UI documentation.
+* Send sensor telemetry to `POST /predict` to receive failure probabilities and risk tiers.
+* Query `GET /predictions` to inspect persisted audit records and `X-Request-ID` traces.
+
+### 5. Override Model or Database Configuration (Optional)
+You can override `MODEL_PATH`, `DATABASE_URL`, or mount custom host files at runtime:
+
+```bash
+docker run -d --name pm-api \
+  -p 8000:8000 \
+  -e MODEL_PATH=/app/artifacts/custom_model.joblib \
+  -e DATABASE_URL=sqlite+aiosqlite:////app/data/custom_audit.db \
+  -v /path/to/custom/model_v1.joblib:/app/artifacts/custom_model.joblib:ro \
+  -v pm_data:/app/data \
+  predictive-maintenance-api:latest
+```
+
+### 6. Stop and Remove the Container
+```bash
+docker stop pm-api
+docker rm pm-api
+```
+*(Your audit database remains safely stored in the `pm_data` volume for future runs.)*
+
+### Troubleshooting
+* **Inspect startup or runtime logs:** `docker logs -f pm-api`
+* **Volume permissions:** Ensure any bind-mounted host directory is writable by `UID 1000` (`appuser`) so SQLite can create and write `.db`, `-wal`, and `-shm` files.
+
 
 ---
 
@@ -93,5 +164,5 @@ The system separates offline model experimentation and training from low-latency
 - [x] **Milestone 3:** FastAPI inference service & Pydantic V2 sensor boundary validation
 - [x] **Milestone 4:** Comprehensive `pytest` unit & integration test suite (`tests/unit/` & `tests/integration/`)
 - [x] **Milestone 5:** Async SQLAlchemy 2.0 audit logging (`POST /predict` fail-open persistence & paginated `GET /predictions`)
-- [ ] **Milestone 6:** GitHub Actions CI & Docker containerization
+- [x] **Milestone 6:** GitHub Actions CI & Docker containerization
 

@@ -92,5 +92,3 @@ jobs:
         run: |
           docker stop pm-api
           docker rm pm-api
-
-

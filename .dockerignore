@@ -28,5 +28,5 @@ data/
 # ---- Model artifacts: Include production model, exclude temp/experimental ----
 artifacts/*.joblib
 !artifacts/model_v1.joblib
-# ---- Edas
+# ---- Edas nteobooks
 notebooks/
