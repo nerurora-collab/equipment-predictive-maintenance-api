@@ -10,6 +10,8 @@ RUN pip install uv
 
 COPY pyproject.toml uv.lock /app/
 
+uv venv --python /usr/local/bin/python3/
+
 RUN uv sync --locked --no-dev --no-install-project
 
 # Runtime stage
