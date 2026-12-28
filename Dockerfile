@@ -1,5 +1,5 @@
 # Builder stage
-FROM python:3.12-slim AS builder
+FROM python:3.14-slim AS builder
 
 WORKDIR /app
 
@@ -10,10 +10,12 @@ RUN pip install uv
 
 COPY pyproject.toml uv.lock /app/
 
+ENV UV_PYTHON_PREFERENCE=only-system
+
 RUN uv sync --locked --no-dev --no-install-project
 
 # Runtime stage
-FROM python:3.12-slim AS runtime
+FROM python:3.14-slim AS runtime
 
 WORKDIR /app
 
