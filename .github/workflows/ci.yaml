@@ -53,9 +53,21 @@ jobs:
           uv run --with scikit-learn --with joblib python -c "
             import joblib
             from sklearn.dummy import DummyClassifier
+            feature_columns = [
+              'Type', 'Air temperature [K]', 'Process temperature [K]',
+              'Rotational speed [rpm]', 'Torque [Nm]', 'Tool wear [min]'
+            ]
+            X = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+            y = [0, 1]
             model = DummyClassifier(strategy='most_frequent')
-            model.fit([[0]], [0])
-            joblib.dump(model, 'artifacts/model_v1.joblib')
+            model.fit(X, y)
+            artifact = {
+              'pipeline': model,
+              'feature_columns': feature_columns,
+              'threshold': 0.5,
+              'model_version': 'v1-ci',
+            }
+            joblib.dump(artifact, 'artifacts/model_v1.joblib')
           "
 
       - name: Build Docker image
