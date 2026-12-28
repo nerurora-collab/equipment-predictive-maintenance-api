@@ -1,0 +1,32 @@
+# ---- Exclude large caches and editor artifacts ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.idea/
+.vscode/
+# ---- Environment files (exclude all but example) ----
+.env*
+!.env.example
+# ---- Source control & CI configs not needed in container ----
+.git
+.github/
+# ---- Exclude test code ----
+tests/
+# ---- Exclude training scripts if safe (ensure no imports from them) ----
+src/predictive_maintenance/ml/train.py
+# ---- Exclude virtual environment to avoid pollution/bloat ----
+.venv/
+# ---- Exclude SQLite DB artifacts (avoid copying local dev DB) ----
+*.db
+*.db-wal
+*.db-shm
+data/
+# ---- Model artifacts: Include production model, exclude temp/experimental ----
+artifacts/*.joblib
+!artifacts/model_v1.joblib
+# ---- Edas
+notebooks/
