@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 429" width="820" height="429">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 539" width="820" height="539">
   <style>
     .label {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -24,82 +24,105 @@
   </style>
 
   <!-- Vertical trunk lines -->
-  <line x1="19" y1="47" x2="19" y2="399" class="line"/>
-  <line x1="53" y1="69" x2="53" y2="69" class="line"/>
-  <line x1="53" y1="157" x2="53" y2="157" class="line"/>
-  <line x1="87" y1="179" x2="87" y2="333" class="line"/>
-  <line x1="121" y1="201" x2="121" y2="201" class="line"/>
-  <line x1="121" y1="245" x2="121" y2="245" class="line"/>
-  <line x1="121" y1="289" x2="121" y2="289" class="line"/>
+  <line x1="19" y1="35" x2="19" y2="509" class="line"/>
+  <!-- .github/ > workflows/ > ci.yaml -->
+  <line x1="53" y1="57" x2="53" y2="69" class="line"/>
+  <line x1="87" y1="79" x2="87" y2="91" class="line"/>
+  <!-- data/ > raw/ -->
+  <line x1="53" y1="123" x2="53" y2="135" class="line"/>
+  <!-- src/ > predictive_maintenance/ -->
+  <line x1="53" y1="211" x2="53" y2="223" class="line"/>
+  <line x1="87" y1="233" x2="87" y2="399" class="line"/>
+  <!-- api/, ml/, repository/ children -->
+  <line x1="121" y1="255" x2="121" y2="267" class="line"/>
+  <line x1="121" y1="299" x2="121" y2="311" class="line"/>
+  <line x1="121" y1="343" x2="121" y2="355" class="line"/>
 
   <!-- Horizontal branches -->
-  <!-- data/ & raw/ -->
+  <!-- .github/, workflows/, ci.yaml -->
   <line x1="19" y1="47" x2="36" y2="47" class="line"/>
   <line x1="53" y1="69" x2="70" y2="69" class="line"/>
-  <!-- artifacts/ -->
-  <line x1="19" y1="91" x2="36" y2="91" class="line"/>
-  <!-- notebooks/ -->
+  <line x1="87" y1="91" x2="104" y2="91" class="line"/>
+  <!-- data/ & raw/ -->
   <line x1="19" y1="113" x2="36" y2="113" class="line"/>
+  <line x1="53" y1="135" x2="70" y2="135" class="line"/>
+  <!-- artifacts/ -->
+  <line x1="19" y1="157" x2="36" y2="157" class="line"/>
+  <!-- notebooks/ -->
+  <line x1="19" y1="179" x2="36" y2="179" class="line"/>
   <!-- src/ & predictive_maintenance/ -->
-  <line x1="19" y1="135" x2="36" y2="135" class="line"/>
-  <line x1="53" y1="157" x2="70" y2="157" class="line"/>
+  <line x1="19" y1="201" x2="36" y2="201" class="line"/>
+  <line x1="53" y1="223" x2="70" y2="223" class="line"/>
   <!-- api/ & routes.py -->
-  <line x1="87" y1="179" x2="104" y2="179" class="line"/>
-  <line x1="121" y1="201" x2="138" y2="201" class="line"/>
+  <line x1="87" y1="245" x2="104" y2="245" class="line"/>
+  <line x1="121" y1="267" x2="138" y2="267" class="line"/>
   <!-- ml/ & features.py, train.py -->
-  <line x1="87" y1="223" x2="104" y2="223" class="line"/>
-  <line x1="121" y1="245" x2="138" y2="245" class="line"/>
+  <line x1="87" y1="289" x2="104" y2="289" class="line"/>
+  <line x1="121" y1="311" x2="138" y2="311" class="line"/>
   <!-- repository/ & repository.py -->
-  <line x1="87" y1="267" x2="104" y2="267" class="line"/>
-  <line x1="121" y1="289" x2="138" y2="289" class="line"/>
-  <!-- predictor.py & schemas.py -->
-  <line x1="87" y1="311" x2="104" y2="311" class="line"/>
   <line x1="87" y1="333" x2="104" y2="333" class="line"/>
-  <!-- tests/, pyproject.toml, README.md -->
-  <line x1="19" y1="355" x2="36" y2="355" class="line"/>
-  <line x1="19" y1="377" x2="36" y2="377" class="line"/>
-  <line x1="19" y1="399" x2="36" y2="399" class="line"/>
+  <line x1="121" y1="355" x2="138" y2="355" class="line"/>
+  <!-- predictor.py & schemas.py -->
+  <line x1="87" y1="377" x2="104" y2="377" class="line"/>
+  <line x1="87" y1="399" x2="104" y2="399" class="line"/>
+  <!-- tests/ and root files -->
+  <line x1="19" y1="421" x2="36" y2="421" class="line"/>
+  <line x1="19" y1="443" x2="36" y2="443" class="line"/>
+  <line x1="19" y1="465" x2="36" y2="465" class="line"/>
+  <line x1="19" y1="487" x2="36" y2="487" class="line"/>
+  <line x1="19" y1="509" x2="36" y2="509" class="line"/>
 
   <!-- Labels & Comments -->
   <text x="15" y="25" class="label">equipment-predictive-maintenance-api/</text>
 
-  <text x="45" y="47" class="label">data/</text>
-  <text x="79" y="69" class="label">raw/</text>
-  <text x="315" y="69" class="comment"># Raw UCI AI4I 2020 CSV (git-ignored)</text>
+  <text x="45" y="47" class="label">.github/</text>
+  <text x="79" y="69" class="label">workflows/</text>
+  <text x="113" y="91" class="label">ci.yaml</text>
+  <text x="315" y="91" class="comment"># GitHub Actions: lint, test &amp; image build</text>
 
-  <text x="45" y="91" class="label">artifacts/</text>
-  <text x="315" y="91" class="comment"># Serialized .joblib pipelines &amp; metadata (git-ignored)</text>
+  <text x="45" y="113" class="label">data/</text>
+  <text x="79" y="135" class="label">raw/</text>
+  <text x="315" y="135" class="comment"># Raw UCI AI4I 2020 CSV (git-ignored)</text>
 
-  <text x="45" y="113" class="label">notebooks/</text>
-  <text x="315" y="113" class="comment"># Exploratory Data Analysis (EDA) &amp; physics checks</text>
+  <text x="45" y="157" class="label">artifacts/</text>
+  <text x="315" y="157" class="comment"># Serialized .joblib pipelines &amp; metadata (git-ignored)</text>
 
-  <text x="45" y="135" class="label">src/</text>
-  <text x="79" y="157" class="label">predictive_maintenance/</text>
+  <text x="45" y="179" class="label">notebooks/</text>
+  <text x="315" y="179" class="comment"># Exploratory Data Analysis (EDA) &amp; physics checks</text>
 
-  <text x="113" y="179" class="label">api/</text>
-  <text x="147" y="201" class="label">routes.py</text>
-  <text x="315" y="201" class="comment"># FastAPI lifespan, /health, /predict &amp; /predictions</text>
+  <text x="45" y="201" class="label">src/</text>
+  <text x="79" y="223" class="label">predictive_maintenance/</text>
 
-  <text x="113" y="223" class="label">ml/</text>
-  <text x="147" y="245" class="label">features.py, train.py</text>
-  <text x="315" y="245" class="comment"># Feature engineering &amp; PR-AUC / F2 training pipeline</text>
+  <text x="113" y="245" class="label">api/</text>
+  <text x="147" y="267" class="label">routes.py</text>
+  <text x="315" y="267" class="comment"># FastAPI lifespan, /health, /predict &amp; /predictions</text>
 
-  <text x="113" y="267" class="label">repository/</text>
-  <text x="147" y="289" class="label">repository.py</text>
-  <text x="315" y="289" class="comment"># Async SQLAlchemy 2.0 audit persistence layer</text>
+  <text x="113" y="289" class="label">ml/</text>
+  <text x="147" y="311" class="label">features.py, train.py</text>
+  <text x="315" y="311" class="comment"># Feature engineering &amp; PR-AUC / F2 training pipeline</text>
 
-  <text x="113" y="311" class="label">predictor.py</text>
-  <text x="315" y="311" class="comment"># Inference service, threshold logic &amp; risk tiers</text>
+  <text x="113" y="333" class="label">repository/</text>
+  <text x="147" y="355" class="label">repository.py</text>
+  <text x="315" y="355" class="comment"># Async SQLAlchemy 2.0 audit persistence layer</text>
 
-  <text x="113" y="333" class="label">schemas.py</text>
-  <text x="315" y="333" class="comment"># Pydantic V2 I/O &amp; physical sensor boundary validation</text>
+  <text x="113" y="377" class="label">predictor.py</text>
+  <text x="315" y="377" class="comment"># Inference service, threshold logic &amp; risk tiers</text>
 
-  <text x="45" y="355" class="label">tests/</text>
-  <text x="315" y="355" class="comment"># Pytest unit &amp; API integration test suites</text>
+  <text x="113" y="399" class="label">schemas.py</text>
+  <text x="315" y="399" class="comment"># Pydantic V2 I/O &amp; physical sensor boundary validation</text>
 
-  <text x="45" y="377" class="label">pyproject.toml</text>
-  <text x="315" y="377" class="comment"># Project metadata &amp; uv dependencies</text>
+  <text x="45" y="421" class="label">tests/</text>
+  <text x="315" y="421" class="comment"># Pytest unit &amp; API integration test suites</text>
 
-  <text x="45" y="399" class="label">README.md</text>
-  <text x="315" y="399" class="comment"># Architecture, evaluation metrics &amp; setup guide</text>
+  <text x="45" y="443" class="label">.dockerignore</text>
+  <text x="315" y="443" class="comment"># Files excluded from the Docker build context</text>
+
+  <text x="45" y="465" class="label">Dockerfile</text>
+  <text x="315" y="465" class="comment"># Container image for the FastAPI service</text>
+
+  <text x="45" y="487" class="label">pyproject.toml</text>
+  <text x="315" y="487" class="comment"># Project metadata &amp; uv dependencies</text>
+
+  <text x="45" y="509" class="label">README.md</text>
+  <text x="315" y="509" class="comment"># Architecture, evaluation metrics &amp; setup guide</text>
 </svg>
